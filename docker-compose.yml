@@ -19,6 +19,9 @@ services:
       JWT_SECRET: dev-secret-key-change-in-production-use-openssl-rand-hex-32
       JWT_ISSUER: PlaceOS
       APP_BASE_URL: http://localhost:3000
+      # Enables Stripe webhook signature verification in specs (does not switch the
+      # payment provider — that requires STRIPE_SECRET_KEY).
+      STRIPE_WEBHOOK_SECRET: whsec_test_secret
     working_dir: /app
     entrypoint: ["crystal", "spec", "-v", "--error-trace"]
 
