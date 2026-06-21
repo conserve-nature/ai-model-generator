@@ -72,8 +72,8 @@ is available locally (macOS/aarch64) and Docker is the test environment.
   word in Crystal (`crypto_service.cr`); renamed to `output`. The static review was
   otherwise accurate.
 - `crystal tool format` applied; `./bin/ameba` is clean on all new source files.
-- **Full suite via `./test` (Docker): 244 examples, 0 failures, 0 errors, 3 pending**
-  (the 3 pending are pre-existing template stubs). Run in ~2:15.
+- **Full suite via `./test` (Docker): 261 examples, 0 failures, 0 errors, 3 pending**
+  (the 3 pending are pre-existing template stubs).
 
 **Two real schema/model bugs were found by the new lifecycle spec and fixed:**
 1. `ModelArtifact` included `PgORM::Timestamps` but `model_artifacts` is created_at
@@ -97,9 +97,17 @@ one file, e.g. `./test spec/services/job_lifecycle_spec.cr`. The bundled
 
 ## Immediate next step
 
-Build is green. Pick up the open items below. The highest-value next test would be a
-controller-level spec for `App::GenerationJobs` (HTTP create/confirm/cancel) and the
-Stripe webhook signature path.
+Build is green and the new HTTP surface is now covered:
+- `spec/controllers/jobs_spec.cr` — `App::GenerationJobs` auth/authorization (401/403),
+  index/show, create (disabled-image 400 + create→estimate happy path via an
+  in-process CVAT stub), confirm/cancel, and the artifact download URL.
+- `spec/controllers/stripe_webhooks_spec.cr` — signature verification (valid / tampered
+  / invalid / missing → 401), enabled by `STRIPE_WEBHOOK_SECRET` in the compose test env.
+
+Pick up the open items below. Remaining untested surface worth covering next: the other
+new controllers (cvat_connections incl. `/test` + `/projects`, device_profiles,
+docker_images, registry_credentials) and the `aws_ecs_provider` / `s3_provider` request
+shapes against mocked AWS endpoints.
 
 ## Then (open items, from ARCHITECTURE.md §11)
 
