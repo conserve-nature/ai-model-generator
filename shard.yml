@@ -1,0 +1,52 @@
+name: model-foundry
+version: 2.0.0
+
+dependencies:
+  # The server framework
+  action-controller:
+    github: spider-gazelle/action-controller
+
+  # PG ORM
+  pg-orm:
+    github: spider-gazelle/pg-orm
+
+  # SQL Migrations
+  micrate:
+    github: amberframework/micrate
+
+  # SSO Authentication
+  multi_auth:
+    github: spider-gazelle/multi_auth
+
+  # Dotenv
+  dotenv:
+    github: gdotdesign/cr-dotenv
+
+  # Email
+  email:
+    github: arcage/crystal-email
+    version: ~> 0.7.1
+
+ # Authly
+  authly:
+    github: place-labs/authly
+
+  # Task Scheduling
+  tasker:
+    github: spider-gazelle/tasker
+    version: ~> 2.0
+
+  # CVAT API client (list orgs/projects, inspect dataset size)
+  cvat:
+    github: spider-gazelle/cvat
+
+development_dependencies:
+  ameba:
+    github: veelenga/ameba
+  hot_topic:
+    github: jgaskins/hot_topic
+
+# compile target
+targets:
+  app:
+    main: src/app.cr

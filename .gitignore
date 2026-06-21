@@ -1,0 +1,13 @@
+doc
+lib
+.crystal
+.shards
+app
+*.dwarf
+bin
+.DS_Store
+.env
+.vscode**
+docs/
+.claude/settings.local.json
+build_verify.log
